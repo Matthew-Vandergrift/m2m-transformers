@@ -1,0 +1,77 @@
+# @package _global_
+defaults:
+  - override /model: trellis_simple_attention_flow.yaml
+  - override /datamodule: trellis_dataloader.yaml
+  - override /logger:
+      - csv
+      - wandb
+  - override /trainer: gpu
+
+seed: 0
+
+datamodule:
+  batch_size: 1
+  ivp_batch_size: 2048
+  split: pdo21  # pdo21, pdo27 or pdo75
+  plot_pca: False
+  num_components: null
+  use_small_exp_num: False
+  treatment: [O, S, VS, L, V, F, C, SF, CS, CF, CSF]
+  filtered_ed_dataset: True
+  paired_samples: True
+  select_markers: False
+  seed: 0
+
+model:
+  name: m2m_tfm_trellis
+  lr: 1e-4
+  dim: 44
+  num_hidden: 512
+  num_layers: 7
+  num_ffn_layers: 2
+  num_ffn_hidden: null  # not used; the FFN width is 512
+  num_heads: 8
+  bottleneck_dim: null  # not used
+  dropout: 0.05
+  weight_decay: 1e-3  # not used
+  eps_interp: 1e-4  # not used
+  time_varying: True  # not used
+  use_spatial_feat: True  # not used
+  base: source
+  ot_sample: False
+  pred_target: v-pred  # v-pred or x-pred
+  pca_space_eval: False  # not used
+  run_validation: True
+  integrate_time_steps: 100
+  seed: 0
+
+trainer:
+  max_epochs: 750
+  min_epochs: 750
+  check_val_every_n_epoch: 50
+  accelerator: gpu
+  devices: 1
+  num_sanity_val_steps: 0
+
+checkpoint:
+  filename: "chkpt"
+
+# early stopping never triggers since min_epochs == max_epochs
+callbacks:
+  model_checkpoint:
+    monitor: "val/1-Wasserstein"
+    mode: min
+    save_top_k: 1
+    save_last: True
+    save_on_train_epoch_end: False
+    filename: "epoch_{epoch:04d}-wass1_{val/1-Wasserstein:.4f}"
+
+  early_stopping:
+    monitor: "train/loss" 
+    mode: "min" 
+    patience: 100 
+    min_delta: 0 
+
+logger:
+  wandb:
+    tags: ["trellis", "wgf", "v113"]

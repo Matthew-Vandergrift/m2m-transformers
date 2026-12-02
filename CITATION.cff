@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Measure-to-measure Regression with Transformers"
+authors:
+  - family-names: Vandergrift
+    given-names: Matthew
+  - family-names: White
+    given-names: Martha
+  - family-names: Polyanskiy
+    given-names: Yury
+  - family-names: Rigollet
+    given-names: Philippe
+  - family-names: Atanackovic
+    given-names: Lazar
+repository-code: "https://github.com/Matthew-Vandergrift/m2m-transformers"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Measure-to-measure Regression with Transformers"
+  authors:
+    - family-names: Vandergrift
+      given-names: Matthew
+    - family-names: White
+      given-names: Martha
+    - family-names: Polyanskiy
+      given-names: Yury
+    - family-names: Rigollet
+      given-names: Philippe
+    - family-names: Atanackovic
+      given-names: Lazar
+  journal: "arXiv preprint arXiv:2605.28075"
+  year: 2026
+  url: "https://arxiv.org/abs/2605.28075"
+  doi: "10.48550/arXiv.2605.28075"

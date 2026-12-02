@@ -1,0 +1,11 @@
+# @package _global_
+model:
+  _target_: src.models.trellis_module.TrellisFM
+  name: fm_trellis
+  lr: 1e-3
+  dim: 43
+  num_hidden: 512
+  num_layers: 3
+  base: source
+  integrate_time_steps: 100
+  seed: 0

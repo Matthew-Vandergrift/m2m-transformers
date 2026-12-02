@@ -1,0 +1,15 @@
+# @package _global_
+model:
+  _target_: src.models.letters_module.LettersMFM
+  name: mfm_letters
+  flow_lr: 1e-4
+  gnn_lr: 1e-4
+  dim: 10
+  num_hidden: 512
+  num_layers_decoder: 4
+  num_hidden_transformer: 64
+  num_layers_transformer: 3
+  num_heads: 8
+  skip_connections: False
+  base: source
+  integrate_time_steps: 500

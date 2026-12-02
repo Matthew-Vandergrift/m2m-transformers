@@ -1,0 +1,58 @@
+# @package _global_
+defaults:
+  - override /model: letters_simple_attention_map.yaml
+  - override /datamodule: letters_batch_dataloader.yaml
+  - override /logger:
+      - csv
+      - wandb
+  - override /trainer: gpu
+
+seed: 0
+
+datamodule:
+  batch_size: 16
+  ivp_batch_size: 512
+  noise_scale: 0.05
+  source_noise_scale: 0.5
+  num_rotations: 10
+  conditional: False
+  coupling_setting: mini-batch-ot  # ideal, pre-computed, mini-batch-ot or ind
+  letters_system: diffusion  # diffusion or kernel_interaction
+  char_sample_count: null
+  source_char_sample_count: null
+  target_char_sample_count: null
+  seed: 0
+
+model:
+  name: m2m-static
+  lr: 1e-4
+  dim: 2
+  num_hidden: 64
+  num_layers: 5
+  num_heads: 8
+  dropout: 0.05
+  loss: wass-1  # energy, mmd, wass-1, wass-2 or mse
+  path_aug: False
+  blur: 0.05
+  base: source
+
+trainer:
+  max_epochs: 2000
+  min_epochs: 2000
+  check_val_every_n_epoch: 25
+  accelerator: gpu
+  devices: 1
+
+checkpoint:
+  filename: "chkpt"
+
+# early stopping never triggers since min_epochs == max_epochs
+early_stopping:
+  monitor: "val/2-Wasserstein" 
+  mode: "min" 
+  patience: 100 
+  min_delta: 0 
+
+logger:
+  wandb:
+    tags: ["letters", "wgf", "v84"]

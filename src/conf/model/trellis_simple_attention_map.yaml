@@ -1,0 +1,14 @@
+# @package _global_
+model:
+  _target_: src.models.trellis_measure_flow_module.TrellisStaticMeasureMap
+  name: measure_map_trellis
+  lr: 1e-4
+  dim: 43
+  num_hidden: 512
+  num_layers: 3 
+  num_heads: 3
+  num_ffn_layers: 2
+  num_ffn_hidden: 512  # not used
+  dropout: 0.1
+  loss: energy  # energy, wass-1, wass-2 or mse
+  base: source

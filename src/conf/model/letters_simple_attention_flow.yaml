@@ -1,0 +1,18 @@
+# @package _global_
+model:
+  _target_: src.models.letters_measure_flow_module.LettersSimpleAttentionFlow
+  name: simple_attention_flow_letters
+  lr: 1e-4
+  dim: 2
+  num_hidden: 512
+  num_layers: 1
+  num_ffn_layers: 4
+  num_ffn_hidden: 512  # not used
+  num_heads: 1
+  dropout: 0.1
+  time_varying: False
+  time_embedding_dim: 128  # not used
+  base: source
+  x_pred: False
+  eval_in_2d: True  # not used
+  integrate_time_steps: 500

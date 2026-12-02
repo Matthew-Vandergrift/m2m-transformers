@@ -1,0 +1,54 @@
+# @package _global_
+defaults:
+  - override /model: letters_mlp_fm.yaml
+  - override /datamodule: letters_batch_dataloader.yaml
+  - override /logger:
+      - csv
+      - wandb
+  - override /trainer: gpu
+
+seed: 0
+
+datamodule:
+  batch_size: 16
+  ivp_batch_size: 512
+  noise_scale: 0.05
+  num_rotations: 10
+  conditional: False
+  coupling_setting: mini-batch-ot  # ideal, pre-computed, mini-batch-ot or ind
+  letters_system: diffusion
+  char_sample_count: null
+  source_char_sample_count: null
+  target_char_sample_count: null
+  seed: 0
+
+model:
+  name: fm_letters
+  lr: 1e-4
+  dim: 2
+  num_hidden: 512
+  num_layers: 4
+  skip_connections: False
+  base: source
+  integrate_time_steps: 500
+
+trainer:
+  max_epochs: 1000
+  min_epochs: 1000
+  check_val_every_n_epoch: 100
+  accelerator: gpu
+  devices: 1
+
+checkpoint:
+  filename: "chkpt"
+
+# early stopping never triggers since min_epochs == max_epochs
+early_stopping:
+  monitor: "val/2-Wasserstein" 
+  mode: "min" 
+  patience: 100 
+  min_delta: 0 
+
+logger:
+  wandb:
+    tags: ["letters", "wgf", "v84"]

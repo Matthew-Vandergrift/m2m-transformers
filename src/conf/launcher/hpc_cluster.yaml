@@ -1,0 +1,16 @@
+# @package _global_
+defaults:
+  - override /hydra/launcher: submitit_slurm
+
+hydra:
+  launcher:
+    name: ${model.name}
+    cpus_per_task: 4
+    tasks_per_node: 1
+    nodes: 1
+    mem_gb: 64
+    gres: gpu:l40s:1  
+    array_parallelism: 8  
+    additional_parameters:
+      account: user
+    timeout_min: 720

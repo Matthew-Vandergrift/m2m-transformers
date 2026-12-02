@@ -1,0 +1,9 @@
+figs/*
+!figs/.gitkeep
+logs/
+wandb/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.env
+data/

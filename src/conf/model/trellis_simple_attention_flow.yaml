@@ -1,0 +1,18 @@
+# @package _global_
+model:
+  _target_: src.models.trellis_measure_flow_module.TrellisDynamicMeasureFlow
+  name: measure_flow_trellis
+  lr: 1e-4
+  dim: 43
+  num_hidden: 512
+  num_layers: 3 
+  num_heads: 3
+  num_ffn_layers: 4
+  num_ffn_hidden: None  # not used
+  bottleneck_dim: null  # not used
+  dropout: 0.1
+  eps_interp: 1e-3  # not used
+  ot_sample: True
+  pred_target: x-pred  # v-pred or x-pred
+  base: source
+  integrate_time_steps: 500

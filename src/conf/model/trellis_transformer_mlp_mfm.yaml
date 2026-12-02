@@ -1,0 +1,18 @@
+# @package _global_
+model:
+  _target_: src.models.trellis_module.TrellisMFM
+  name: mfm_trellis
+  flow_lr: 1e-4
+  dist_emb_lr: 1e-4
+  dim: 43
+  num_hidden_decoder: 512
+  num_layers_decoder: 7
+  num_hidden_transformer: 64
+  num_layers_transformer: 3
+  num_heads: 8
+  base: source
+  ot_sample: False 
+  pca_space_eval: False  # not used
+  run_validation: True
+  integrate_time_steps: 500 
+  seed: 0

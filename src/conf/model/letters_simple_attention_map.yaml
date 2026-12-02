@@ -1,0 +1,13 @@
+# @package _global_
+model:
+  _target_: src.models.letters_measure_flow_module.LettersSimpleAttentionMap
+  name: simple_attention_map_letters
+  lr: 1e-4
+  dim: 2
+  num_hidden: 512
+  num_layers: 3 
+  num_heads: 1
+  dropout: 0.0
+  loss: wass-2  # energy, mmd, wass-1, wass-2 or mse
+  base: source
+  eval_in_2d: True  # not used

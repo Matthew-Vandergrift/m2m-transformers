@@ -1,0 +1,15 @@
+# @package _global_
+datamodule:
+  _target_: src.datamodule.letters_dataloader.LettersBatchDatamodule
+  batch_size: 1 
+  ivp_batch_size: 256
+  noise_scale: 0.05
+  source_noise_scale: 0.5
+  num_rotations: 10
+  char_sample_count: null
+  source_char_sample_count: null
+  target_char_sample_count: null
+  conditional: False
+  letters_system: diffusion
+  seed: 0
+  shuffle: True
